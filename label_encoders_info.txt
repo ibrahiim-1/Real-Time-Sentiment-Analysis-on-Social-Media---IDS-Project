@@ -1,0 +1,49 @@
+LABEL ENCODER MAPPINGS
+==================================================
+
+Column: sentiment_label
+  0  ->  Negative
+  1  ->  Neutral
+  2  ->  Positive
+
+Column: emotion_label
+  0  ->  Angry
+  1  ->  Fear
+  2  ->  Happy
+  3  ->  Neutral
+  4  ->  Sad
+
+Column: topic_category
+  0  ->  Climate
+  1  ->  Entertainment
+  2  ->  Finance
+  3  ->  Health
+  4  ->  Politics
+  5  ->  Sports
+  6  ->  Technology
+
+Column: platform
+  0  ->  Reddit
+  1  ->  Twitter
+  2  ->  YouTube
+
+Column: language
+  0  ->  de
+  1  ->  en
+  2  ->  es
+  3  ->  fr
+  4  ->  ur
+
+
+SCALED COLUMNS (Min-Max, range 0–1)
+==================================================
+  user_followers_count
+  post_length
+  like_count
+  comment_count
+  share_count
+  engagement_score
+  toxicity_score
+  token_count
+  avg_word_length
+  hashtag_count

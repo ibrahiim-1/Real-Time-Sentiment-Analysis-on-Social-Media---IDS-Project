@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Sentiment Analysis</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Chart.js for data visualization -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="background-blobs">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+    </div>
+
+    <div class="container">
+        <header>
+            <h1>Sentiment Analysis AI</h1>
+            <p>Test your trained Naive Bayes model in real-time</p>
+        </header>
+
+        <main>
+            <!-- Tabs -->
+            <div class="tabs-container">
+                <div class="tab active" data-target="single-panel">Single Text</div>
+                <div class="tab" data-target="batch-panel">Batch CSV Upload</div>
+            </div>
+
+            <!-- Single Text Panel -->
+            <div class="glass-panel main-panel tab-content active" id="single-panel">
+                <form id="predict-form">
+                    <div class="input-group">
+                        <label for="post_text">Post Content</label>
+                        <textarea id="post_text" name="post_text" rows="4"
+                            placeholder="Type your social media post here... e.g. 'Loved the explanation, very helpful.'"
+                            required></textarea>
+                    </div>
+
+                    <div class="advanced-toggle" id="toggle-advanced">
+                        <span>Advanced Metadata</span>
+                        <svg class="chevron" xmlns="http://www.w3.org/2000/svg" width="20" height="20"
+                            viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                            stroke-linecap="round" stroke-linejoin="round">
+                            <polyline points="6 9 12 15 18 9"></polyline>
+                        </svg>
+                    </div>
+
+                    <div class="advanced-settings" id="advanced-settings">
+                        <div class="grid-2">
+                            <div class="input-group">
+                                <label for="platform">Platform</label>
+                                <select id="platform" name="platform">
+                                    <option value="Twitter">Twitter</option>
+                                    <option value="Reddit">Reddit</option>
+                                    <option value="YouTube">YouTube</option>
+                                </select>
+                            </div>
+                            <div class="input-group">
+                                <label for="topic_category">Topic Category</label>
+                                <select id="topic_category" name="topic_category">
+                                    <option value="Technology">Technology</option>
+                                    <option value="Entertainment">Entertainment</option>
+                                    <option value="Politics">Politics</option>
+                                    <option value="Sports">Sports</option>
+                                    <option value="Finance">Finance</option>
+                                </select>
+                            </div>
+                            <div class="input-group">
+                                <label for="like_count">Likes</label>
+                                <input type="number" id="like_count" name="like_count" value="100" min="0">
+                            </div>
+                            <div class="input-group">
+                                <label for="user_followers_count">Followers</label>
+                                <input type="number" id="user_followers_count" name="user_followers_count" value="500"
+                                    min="0">
+                            </div>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="submit-btn" id="submit-btn">
+                        <span>Analyze Sentiment</span>
+                        <div class="loader" id="loader"></div>
+                    </button>
+                </form>
+
+                <div class="result-panel hidden" id="result-panel">
+                    <hr class="separator">
+                    <h2>Analysis Result</h2>
+                    <div class="result-badge" id="sentiment-badge">Neutral</div>
+
+                    <div class="details">
+                        <div class="detail-item">
+                            <span class="detail-label">Processed Text</span>
+                            <span class="detail-value" id="processed-text">-</span>
+                        </div>
+                    </div>
+
+                    <div class="probs-container" id="probs-container">
+                        <!-- Probabilities will be injected here -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Batch CSV Upload Panel -->
+            <div class="glass-panel main-panel tab-content" id="batch-panel">
+                <form id="batch-form">
+                    <div class="input-group file-drop-area">
+                        <span class="fake-btn">Choose files</span>
+                        <span class="file-msg">or drag and drop your CSV file here</span>
+                        <input class="file-input" type="file" id="csv_file" name="csv_file" accept=".csv" required>
+                    </div>
+
+                    <button type="submit" class="submit-btn" id="batch-submit-btn">
+                        <span>Process CSV</span>
+                        <div class="loader" id="batch-loader"></div>
+                    </button>
+                </form>
+
+                <div class="result-panel hidden" id="batch-result-panel">
+                    <hr class="separator">
+                    <h2>Batch Analysis Results</h2>
+
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <div class="stat-value" id="total-rows">0</div>
+                            <div class="stat-label">Total Rows</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-value text-positive" id="total-positive">0</div>
+                            <div class="stat-label">Positive</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-value text-negative" id="total-negative">0</div>
+                            <div class="stat-label">Negative</div>
+                        </div>
+                    </div>
+
+                    <!-- Charts Container -->
+                    <div class="charts-container">
+                        <div class="chart-wrapper">
+                            <canvas id="pieChart"></canvas>
+                        </div>
+                        <div class="chart-wrapper">
+                            <canvas id="barChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
